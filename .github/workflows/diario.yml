@@ -18,3 +18,4 @@ jobs:
           git add dolar.csv grafico.md
           git diff --cached --quiet || git commit -m "Actualiza cotización"
           git push
+          git add dolar.csv grafico.png
