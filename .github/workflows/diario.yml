@@ -1,0 +1,19 @@
+name: diario
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 18 h de Argentina
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  registrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 dolar.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add dolar.csv
+          git diff --cached --quiet || git commit -m "Actualiza cotización"
+          git push
