@@ -1,7 +1,7 @@
 name: diario
 on:
   schedule:
-    - cron: "0 21 * * *"   # 18 h de Argentina
+    - cron: "0 21 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,7 +15,6 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add dolar.csv grafico.md
+          git add dolar.csv grafico.png
           git diff --cached --quiet || git commit -m "Actualiza cotización"
           git push
-          git add dolar.csv grafico.png
