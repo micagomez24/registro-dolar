@@ -12,7 +12,7 @@ Consultar la cotización a mano no deja historial. Este proyecto la registra aut
 4. Actualiza el gráfico y guarda los cambios con un commit automático.
 
 ## Resultado
-[Ver gráfico de evolución](grafico.md)
+![Evolución del dólar blue](grafico.png)
 
 ## Cómo usarlo
 Requiere Python 3, sin librerías externas.
