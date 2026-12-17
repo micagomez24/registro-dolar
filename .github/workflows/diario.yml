@@ -14,6 +14,6 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add dolar.csv
+          git add dolar.csv grafico.md
           git diff --cached --quiet || git commit -m "Actualiza cotización"
           git push
