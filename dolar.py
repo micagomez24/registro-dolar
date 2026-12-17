@@ -1,6 +1,12 @@
 import json, os, time, urllib.request
+from datetime import datetime, timedelta, timezone
 
-ENCABEZADO = "fecha,compra,venta"
+ENCABEZADO = "fecha,hora (ARG),compra,venta"
+ARG = timezone(timedelta(hours=-3))
+
+def separar(iso):
+    t = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(ARG)
+    return [t.strftime("%d/%m/%Y"), t.strftime("%H:%M")]
 
 def consultar():
     req = urllib.request.Request("https://dolarapi.com/v1/dolares/blue",
@@ -17,18 +23,25 @@ def consultar():
 filas = []
 if os.path.exists("dolar.csv"):
     with open("dolar.csv") as f:
-        filas = [l for l in f.read().splitlines() if l and l != ENCABEZADO]
+        for linea in f.read().splitlines():
+            if not linea or linea.startswith("fecha,"):
+                continue
+            x = linea.split(",")
+            if len(x) == 3:  # formato viejo: fecha ISO, compra, venta
+                x = separar(x[0]) + x[1:]
+            filas.append(x)
 
 d = consultar()
-if not filas or filas[-1].split(",")[0] != d["fechaActualizacion"]:
-    filas.append(f"{d['fechaActualizacion']},{d['compra']},{d['venta']}")
+nueva = separar(d["fechaActualizacion"]) + [str(d["compra"]), str(d["venta"])]
+if not filas or filas[-1][:2] != nueva[:2]:
+    filas.append(nueva)
 
 with open("dolar.csv", "w") as f:
-    f.write("\n".join([ENCABEZADO] + filas) + "\n")
+    f.write("\n".join([ENCABEZADO] + [",".join(x) for x in filas]) + "\n")
 
-ultimas = [l.split(",") for l in filas[-30:]]
-fechas = ", ".join(f'"{x[0][8:10]}/{x[0][5:7]}"' for x in ultimas)
-ventas = ", ".join(x[2] for x in ultimas)
+ultimas = filas[-30:]
+fechas = ", ".join(f'"{x[0][:5]}"' for x in ultimas)
+ventas = ", ".join(x[3] for x in ultimas)
 with open("grafico.md", "w") as f:
     f.write(f"""# Dólar blue (venta)
 
