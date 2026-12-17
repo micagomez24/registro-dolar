@@ -28,7 +28,7 @@ También se puede ejecutar desde **Actions → diario → Run workflow**.
 - **Biblioteca estándar:** no hay dependencias que instalar.
 
 ## Mejoras pendientes
-- [ ] Agregar encabezado al CSV
+- [X] Agregar encabezado al CSV
 - [ ] Evitar registros duplicados
 - [ ] Reintentar si la API no responde
 - [ ] Graficar la evolución
